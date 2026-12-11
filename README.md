@@ -1,6 +1,6 @@
 # LiveTVCollector
 
-A GitHub repository that automatically collects, filters, and exports live TV streaming links for Country/Category wise using GitHub Actions. This project fetches M3U playlists from multiple sources, removes duplicates, verifies active links, and exports them into various formats under the `LiveTV/Country Name/` directory.
+A GitHub repository that automatically collects, filters, and exports live TV streaming links using GitHub Actions. This project fetches M3U playlists from multiple sources, removes duplicates, verifies active links, and exports them into various formats under `LiveTV/<category>/` and `Movies/<category>/`.
 # 📊 Project Stats
 [![GitHub forks](https://img.shields.io/github/forks/bugsfreeweb/LiveTVCollector?logo=forks&style=plastic)](https://github.com/bugsfreeweb/LiveTVCollector/network) [![GitHub stars](https://img.shields.io/github/stars/bugsfreeweb/LiveTVCollector)](https://github.com/bugsfreeweb/LiveTVCollector/stargazers) [![made-with-python](https://img.shields.io/badge/Made%20with-Python-1f425f.svg)](https://www.python.org/)  [![MIT license](https://img.shields.io/badge/License-MIT-blue.svg)](https://lbesson.mit-license.org/)
 ![GitHub issues](https://img.shields.io/github/issues/bugsfreeweb/LiveTVCollector)
@@ -24,7 +24,7 @@ A GitHub repository that automatically collects, filters, and exports live TV st
 
 ## Features
 
-- **Automated Updates**: Runs every 8 hours (approximately 05:30, 13:30, 21:30 IST) via GitHub Actions.
+- **Automated Updates**: Retained TV and movie workflows run every 8 hours (00:00, 08:00, and 16:00 UTC) via GitHub Actions.
 - **Large Source Handling**: Processes large M3U files efficiently with streaming to minimize memory usage.
 - **Active Link Verification**: Checks links for availability using concurrent requests (50 workers).
 - **Duplicate Removal**: Ensures no duplicate streams (based on URL) are included.
@@ -34,6 +34,12 @@ A GitHub repository that automatically collects, filters, and exports live TV st
   - `LiveTV.txt`: Human-readable text format with detailed channel info.
   - `LiveTV.json`: Structured JSON with channel metadata.
   - `LiveTV`: Custom JSON format without extension, designed for easy integration.
+
+## Retained Collections
+
+- Live TV: `Indonesia`, `Mixed`, `SpecialExcess`, and `Worldwide`.
+- Movies: all existing categories under `Movies/`.
+- Other country-specific TV outputs, collection scripts, and workflows have been removed. The Indonesia and Worldwide VOD stream checkers are retained.
 
 ## Exported File Formats
 
@@ -102,7 +108,7 @@ Custom JSON list without extension:
    ```
 
 2. **Customize Sources** (Optional):
-   - Edit `BugsfreeMain/Country Name.py` to update the `source_urls` list with additional CountryName-specific M3U sources.
+   - Edit the relevant script under `BugsfreeMain/` to update its source URLs.
 
 3. **Push Changes**:
    ```bash
@@ -113,7 +119,7 @@ Custom JSON list without extension:
 
 4. **Verify Workflow**:
    - Go to the "Actions" tab in your GitHub repository.
-   - The workflow "Country Name LiveTV Files" runs every 8 hours or can be triggered manually.
+   - The retained TV and movie workflows run every 8 hours and can also be triggered manually.
 
 ## How It Works
 
@@ -126,10 +132,10 @@ Custom JSON list without extension:
    - Verifies link activity with concurrent HEAD/GET requests (5-second timeout).
 
 3. **Exporting**:
-   - Saves active, unique channels to four files in `LiveTV/Country Name/`.
+   - Saves active, unique channels to four files in the corresponding `LiveTV/<category>/` or `Movies/<category>/` directory.
 
 4. **Automation**:
-   - GitHub Actions runs `BugsfreeMain/Country Name.py` every 8 hours (UTC: 00:00, 08:00, 16:00 ≈ IST: 05:30, 13:30, 21:30).
+   - GitHub Actions runs the retained collection workflows every 8 hours (UTC: 00:00, 08:00, and 16:00).
    - Commits and pushes changes automatically using `GITHUB_TOKEN`.
 
 ## Dependencies
