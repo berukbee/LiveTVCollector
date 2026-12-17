@@ -7,12 +7,12 @@ jobs:
   update-indexes:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26
         with:
           token: ${{ secrets.GITHUB_TOKEN }}  # Ensures push permissions
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c
         with:
           python-version: '3.x'
 
@@ -26,4 +26,4 @@ jobs:
           git add LiveTV/index.json Movies/index.json
           git commit -m "Update LiveTV and Movies index files" || echo "No changes to commit"
           git pull --rebase origin main  # Fetch and rebase remote changes
-          git push
+          git push
