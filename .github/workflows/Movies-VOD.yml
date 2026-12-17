@@ -47,6 +47,6 @@ jobs:
 
   update-indexes:
     needs: update-files
-    uses: bugsfreeweb/LiveTVCollector/.github/workflows/update-indexes.yml@main
+    uses: ./.github/workflows/update-indexes.yml
     permissions:
       contents: write  # Required for the called workflow to push changes
